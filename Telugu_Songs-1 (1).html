@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<title>Music</title>
+<style>
+  :root{
+    --maroon-deep: #3a0d0d;
+    --maroon: #5c1a1a;
+    --gold: #d4af37;
+    --gold-light: #f3d98b;
+    --cream: #f6ead9;
+    --ink: #1c1210;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  body{
+    background: radial-gradient(circle at 50% 0%, #4a1414 0%, var(--ink) 65%);
+    color: var(--cream);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ---------- MARQUEE BANNER ---------- */
+  .credit-bar{
+    background: linear-gradient(90deg, var(--maroon-deep), var(--maroon), var(--maroon-deep));
+    color: var(--gold-light);
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    text-align: center;
+    padding: 55px 20px 40px;
+    position: relative;
+  }
+
+  .vinyl{
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    animation: spin 6s linear infinite;
+  }
+
+  @keyframes spin{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .vinyl{ animation: none; }
+  }
+
+  .hero h1{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 900;
+    font-size: clamp(38px, 8vw, 64px);
+    letter-spacing: 3px;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 4px 18px rgba(212,175,55,0.25);
+  }
+
+  .hero p.tagline{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    color: var(--cream);
+    opacity: 0.75;
+    margin-top: 8px;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  /* ---------- SOUND WAVE DIVIDER ---------- */
+  .wave-divider{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    height: 30px;
+    margin: 10px auto 0;
+  }
+  .wave-divider span{
+    width: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .wave-divider span:nth-child(1){ height: 10px; animation-delay: 0s; }
+  .wave-divider span:nth-child(2){ height: 22px; animation-delay: 0.15s; }
+  .wave-divider span:nth-child(3){ height: 14px; animation-delay: 0.3s; }
+  .wave-divider span:nth-child(4){ height: 26px; animation-delay: 0.45s; }
+  .wave-divider span:nth-child(5){ height: 12px; animation-delay: 0.6s; }
+  .wave-divider span:nth-child(6){ height: 20px; animation-delay: 0.75s; }
+  .wave-divider span:nth-child(7){ height: 10px; animation-delay: 0.9s; }
+
+  @keyframes wave{
+    0%, 100%{ transform: scaleY(0.4); }
+    50%{ transform: scaleY(1); }
+  }
+
+  /* ---------- ALBUM SECTIONS ---------- */
+  .album-section{
+    max-width: 720px;
+    margin: 50px auto 0;
+    padding: 0 20px;
+  }
+
+  .album-header{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .album-header .disc-icon{
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .album-header h2{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+
+  .album-header .sub{
+    display:block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--cream);
+    opacity: 0.6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ---------- SONG LIST ---------- */
+  .song-list{
+    list-style: none;
+    border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(92,26,26,0.35), rgba(28,18,16,0.55));
+    backdrop-filter: blur(4px);
+  }
+
+  .song-list li{
+    border-bottom: 1px solid rgba(212,175,55,0.12);
+  }
+  .song-list li:last-child{ border-bottom: none; }
+
+  .song-list a{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 500;
+    transition: background 0.25s ease, padding-left 0.25s ease, color 0.25s ease;
+  }
+
+  .song-list a:hover{
+    background: rgba(212,175,55,0.12);
+    padding-left: 28px;
+    color: var(--gold-light);
+  }
+
+  .track-no{
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.8;
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  .play-btn{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .song-list a:hover .play-btn{
+    background: var(--gold);
+    transform: scale(1.08);
+  }
+
+  .play-btn svg{
+    width: 11px;
+    height: 11px;
+    fill: var(--gold);
+    transition: fill 0.25s ease;
+  }
+  .song-list a:hover .play-btn svg{
+    fill: var(--ink);
+  }
+
+  .song-title{ flex: 1; }
+
+  .platform-tag{
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: rgba(212,175,55,0.15);
+    color: var(--gold-light);
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align: center;
+    margin-top: 70px;
+    padding: 25px 20px 10px;
+    color: var(--cream);
+    opacity: 0.5;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  footer .line{
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 14px;
+    opacity: 0.6;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="credit-bar">
+  <marquee behavior="scroll" direction="left" scrollamount="6">
+    ✦ Created by Shailaja Achary &nbsp;&nbsp;·&nbsp;&nbsp; Hit Songs Collection &nbsp;&nbsp;·&nbsp;&nbsp; Click any track to listen ✦
+  </marquee>
+</div>
+
+<div class="hero">
+  <svg class="vinyl" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#1c1210" stroke="#d4af37" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.4"/>
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.4"/>
+    <circle cx="50" cy="50" r="22" fill="none" stroke="#d4af37" stroke-width="0.6" opacity="0.4"/>
+    <circle cx="50" cy="50" r="14" fill="#5c1a1a" stroke="#d4af37" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="3.5" fill="#d4af37"/>
+  </svg>
+  <h1>Music</h1>
+  <p class="tagline">a curated playlist</p>
+  <div class="wave-divider">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<div class="album-section">
+  <div class="album-header">
+    <svg class="disc-icon" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#5c1a1a" stroke="#d4af37" stroke-width="2"/>
+      <circle cx="50" cy="50" r="12" fill="#1c1210" stroke="#d4af37" stroke-width="1.5"/>
+    </svg>
+    <h2>Dude<span class="sub">Album</span></h2>
+  </div>
+
+  <ul class="song-list">
+    <li>
+      <a href="https://music.apple.com/in/album/dude-telugu-original-motion-picture-soundtrack/1849410150" target="_blank" rel="noopener">
+        <span class="track-no">01</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Boom Boom</span>
+        <span class="platform-tag">Apple Music</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://music.apple.com/in/album/dude-telugu-original-motion-picture-soundtrack/1849410150" target="_blank" rel="noopener">
+        <span class="track-no">02</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Singari</span>
+        <span class="platform-tag">Apple Music</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://music.apple.com/in/album/dude-telugu-original-motion-picture-soundtrack/1849410150" target="_blank" rel="noopener">
+        <span class="track-no">03</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Baagundu Po</span>
+        <span class="platform-tag">Apple Music</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://music.apple.com/in/album/dude-telugu-original-motion-picture-soundtrack/1849410150" target="_blank" rel="noopener">
+        <span class="track-no">04</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Nee Gunde Lona</span>
+        <span class="platform-tag">Apple Music</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://music.apple.com/in/album/dude-telugu-original-motion-picture-soundtrack/1849410150" target="_blank" rel="noopener">
+        <span class="track-no">05</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Dude Album</span>
+        <span class="platform-tag">Apple Music</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/results?search_query=The+Metro+Proposal+Dude+BGM+Sai+Abhyankkar" target="_blank" rel="noopener">
+        <span class="track-no">06</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">The Metro Proposal (BGM)</span>
+        <span class="platform-tag">YouTube</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<div class="album-section">
+  <div class="album-header">
+    <svg class="disc-icon" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#5c1a1a" stroke="#d4af37" stroke-width="2"/>
+      <circle cx="50" cy="50" r="12" fill="#1c1210" stroke="#d4af37" stroke-width="1.5"/>
+    </svg>
+    <h2>Melody Songs<span class="sub">Hindi · Hand-picked favourites</span></h2>
+  </div>
+
+  <ul class="song-list">
+    <li>
+      <a href="https://www.youtube.com/results?search_query=Mere+Rashke+Qamar+song" target="_blank" rel="noopener">
+        <span class="track-no">01</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Mere Rashke Qamar</span>
+        <span class="platform-tag">YouTube</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/results?search_query=Gehra+Hua+song" target="_blank" rel="noopener">
+        <span class="track-no">02</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Gehra Hua</span>
+        <span class="platform-tag">YouTube</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/results?search_query=Aarzoo+song" target="_blank" rel="noopener">
+        <span class="track-no">03</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Aarzoo</span>
+        <span class="platform-tag">YouTube</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/results?search_query=Ishq+Ve+song" target="_blank" rel="noopener">
+        <span class="track-no">04</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Ishq Ve</span>
+        <span class="platform-tag">YouTube</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.youtube.com/results?search_query=Ye+Tune+Kya+Kiya+song" target="_blank" rel="noopener">
+        <span class="track-no">05</span>
+        <span class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+        <span class="song-title">Ye Tune Kya Kiya</span>
+        <span class="platform-tag">YouTube</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <div class="line"></div>
+  Telugu &amp; Hindi Songs Playlist &nbsp;·&nbsp; Curated by Shailaja Achary
+</footer>
+
+</body>
+</html>
